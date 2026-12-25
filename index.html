@@ -580,7 +580,7 @@ body{background:radial-gradient(1100px 560px at 108% -12%,color-mix(in srgb,var(
 .xrow .xa svg.i{width:18px;height:18px}
 .xtip{display:flex;gap:10px;align-items:flex-start;margin:12px 4px 0;color:var(--ink2);font-size:13.5px;line-height:1.5}
 .xtip svg.i{flex:none;width:18px;height:18px;margin-top:2px;color:var(--muted)}
-@media (max-width:860px) and (min-width:561px){.quick.stack{grid-template-columns:repeat(3,minmax(0,1fr))}.quick.stack .qt{padding:14px}}
+@media (max-width:860px) and (min-width:561px){.quick.stack{grid-template-columns:repeat(2,minmax(0,1fr))}.quick.stack .qt{padding:14px}}
 @media (max-width:700px){.xrow{grid-template-columns:auto minmax(0,1fr)}.xrow .xa{grid-column:1/-1;justify-content:flex-start}.xpart .more{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.xrow .xa a{transition:none}.xrow .xa a:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.card,.qt,.ring,.btn,.nav a{transition:none}.card:hover,.qt:hover,.ring:hover{transform:none}}
@@ -758,6 +758,8 @@ body.hide-ar .vgs .ar{display:none}
 .vgi li{padding:5px 12px;border-radius:10px;background:var(--cs);font-weight:600;font-size:15px;line-height:1.4}
 .vgi .ar{margin:10px 0 0;font-family:var(--font-ar);color:var(--ink2);line-height:1.7}
 body.hide-ar .vgi .ar{display:none}
+.vgmehr>summary{display:none;cursor:pointer;list-style:none;align-items:center;gap:7px;min-height:44px;margin-top:8px;font-weight:700;font-size:14px;color:var(--pri-ink)}
+.vgmehr>summary::-webkit-details-marker{display:none}.vgmehr[open]>summary .chev{transform:rotate(180deg)}
 .vgp h2 small{color:var(--muted);font-size:.7em;font-weight:600}
 .vgf thead th{color:var(--ci);font-weight:800}.vgf .eck{padding-left:2px}
 .vgf tbody th a{display:inline-flex;align-items:center;color:var(--ci);font-weight:800;font-size:1.08em;text-decoration:none}.vgf tbody th a:hover{text-decoration:underline}
@@ -769,7 +771,7 @@ body.hide-ar .vgi .ar{display:none}
 .vgf td+td{background:color-mix(in srgb,var(--cs) 55%,var(--surface))}
 @media (pointer:coarse),(max-width:1100px){.vgf tbody th a{min-width:44px;min-height:44px}}
 @media (max-width:999px){.vgi{padding-left:16px;padding-right:16px}}
-@media (max-width:711px){.vgf td{grid-template-columns:minmax(0,1fr);gap:4px}.vgf td::before{color:var(--ci)}}
+@media (max-width:711px){.vgmehr>summary{display:flex}.vgmehr .chips{margin-top:4px}.vgi{padding-top:12px;padding-bottom:12px}.vgi ul{gap:4px;flex-direction:column}.vgi li{padding:3px 10px;font-size:14.5px}.vgf td{grid-template-columns:minmax(0,1fr);gap:4px}.vgf td::before{color:var(--ci)}}
 /* Eingebettete Begleit-Apps (Meistertrainer, Sprechleitfaden, Lernhefte, Vorträge-Volltext) – Vollbild im Lernportal */
 html.app-open,html.app-open body{overflow:hidden}
 .appov{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:var(--bg)}
@@ -1007,15 +1009,15 @@ var VIEWH='';
 /* Seitenleiste in der Reihenfolge der Prüfung: Teil 1 (Patient) → Teil 2 (Notiz) → Teil 3 (Fachgespräch), danach Üben und Nachschlagen.
    Einträge: [Ziel, Text, Symbol, Kategorie (Zähler), Unterpunkt] */
 var NAVG=[[null,[['start','Start','home']]],
-  ['Teil 1 · Patientengespräch',[['bib/01','Arzneimittel','pill','01'],['bib/02','Geräte','inhaler','02'],['vergleich','Im Vergleich','arrows'],['bib/03','Vorträge','mic','03'],['vortraege','Volltext am Stück','',null,1]]],
+  ['Teil 1 · Patientengespräch',[['bib/01','Arzneimittel','pill','01'],['vergleich/fragen','Fragen & Pflichtsätze','',null,'c01'],['bib/02','Geräte','inhaler','02'],['vergleich','Im Vergleich','arrows'],['bib/03','Vorträge','mic','03'],['vortraege','Volltext am Stück','',null,'c03']]],
   ['Teil 2 · Notiz',[['bericht','Bericht üben','note']]],
   ['Teil 3 · Fachgespräch',[['bib/04','Fachartikel','paper','04'],['begriffe','Fachbegriffe','lex']]],
   ['Üben & Nachschlagen',[['sim','Prüfung üben','target'],['karten','Karteikarten','cards'],['merk','Merkliste','star'],['bib/05','Protokolle','clip','05'],['bib','Bibliothek (alle)','book']]]];
 function renderNav(route,cat){
-  var cur=route==='bib'?(cat?'bib/'+cat:'bib'):route==='doc'&&cat?'bib/'+cat:route,h='';
+  var cur=route==='bib'?(cat?'bib/'+cat:'bib'):route==='doc'&&cat?'bib/'+cat:route==='vergleich'&&cat?'vergleich/'+cat:route,h='';
   NAVG.forEach(function(g){if(g[0])h+='<div class="grp">'+esc(g[0])+'</div>';
     g[1].forEach(function(n){var on=n[0]===cur;
-      h+='<a href="#/'+n[0]+'"'+(n[4]?' class="sub c03"':(n[3]?' class="c'+n[3]+'"':''))+(on?' aria-current="'+(route==='doc'?'true':'page')+'"':'')+'>'+(n[4]?'<span class="dot"></span>':ic(n[2]))+n[1]+
+      h+='<a href="#/'+n[0]+'"'+(n[4]?' class="sub '+n[4]+'"':(n[3]?' class="c'+n[3]+'"':''))+(on?' aria-current="'+(route==='doc'?'true':'page')+'"':'')+'>'+(n[4]?'<span class="dot"></span>':ic(n[2]))+esc(n[1])+
         (n[3]?'<span class="cnt">'+D.cnt[n[3]]+'</span>':n[0]==='karten'?'<span class="cnt">'+dueCount()+'</span>':'')+'</a>'})});
   $('nav').innerHTML=h;
   var b='';[['start','Start','home'],['bib','Bibliothek','book'],['begriffe','Begriffe','lex'],['karten','Karten','cards'],['sim','Üben','target'],['bericht','Bericht','note']].forEach(function(n){
@@ -1105,6 +1107,7 @@ function pageStart(){
     '<p class="ar" dir="rtl">خطوة خطوة، كل يوم شوي — وإنتِ قدّها 💚</p>'+
     '<div class="countdown"><div><div class="num">'+(days===''?'–':days)+'</div><small style="color:var(--muted);font-weight:600">'+(days===''?'Prüfungstermin eintragen':'Tage bis zur Prüfung')+'</small></div><div class="cdr"><label for="examDate" style="font-size:12.5px;color:var(--muted);font-weight:600;display:block">Prüfungstermin · auch im Meistertrainer</label><input type="date" id="examDate" value="'+esc(S.exam)+'"></div></div></div>'+
     '<div class="quick stack">'+
+      (D.vgl&&D.vgl.fr?'<a class="panel qt c01" id="frKachel" href="#/vergleich/fragen"><span class="ic">'+ic('list')+'</span><b>Fragen & Pflichtsätze</b><span>'+D.vgl.fr.z.length+' Arzneimittel: Was frage ich, was muss ich sagen?</span></a>':'')+
       (last?'<a class="panel qt c'+last.cat+'" href="#/doc/'+last.id+'"><span class="ic">'+ic(CATIC[last.cat])+'</span><b>Weiterlesen</b><span>'+esc(shortTitle(last).slice(0,70))+'</span></a>'
            :'<a class="panel qt c01" href="#/bib/01"><span class="ic">'+ic('pill')+'</span><b>Hier anfangen</b><span>Teil 1: die Arzneimittel – die 2026 am häufigsten geprüften zuerst</span></a>')+
       (due?'<a class="panel qt c04" href="#/karten"><span class="ic">'+ic('cards')+'</span><b>'+due+' Karten fällig</b><span>Heute wiederholen – fällige Karten kommen zuerst</span></a>'
@@ -1291,14 +1294,14 @@ function pageVgl(sel){
   var G=V.g.filter(function(g){return g.id===sel})[0],X=V.l.filter(function(x){return x.id===sel})[0],Q=sel==='fragen'&&!!V.fr;
   if(X){ziel=X.id;a=X.a}else if(Q)a='a';else if(sel==='listen-g'||sel==='listen-a')a=sel.slice(-1);else{G=G||V.g[0];a=G.a}
   var cur=Q?'fragen':G?G.id:'listen-'+a,F=vgFolge(a),i=F.map(function(f){return f[0]}).indexOf(cur);
-  VG.last=cur;
-  var o='<section class="panel vghead"><h1 class="h1" style="margin:0">Im Vergleich</h1>'+
-    '<p class="lead">'+(Q?'Was ist bei diesem Arzneimittel anders als bei den anderen? Links deine Fragen, rechts deine Pflichtsätze.':G?'Eine Zeile ist eine Frage. <span class="x">Farbig ≠</span> gilt nur hier, <span class="a">grau</span> gilt für alle.'+(G.z.some(function(z){return z[1].some(function(c){return c[0].indexOf('<em>')>-1})})?' <em>neu</em> und <em>alt</em>: neue und alte Fachinformation.':'')
+  if(!Q)VG.last=cur;
+  var o='<section class="panel vghead"><h1 class="h1" style="margin:0">'+(Q?'Fragen & Pflichtsätze':'Im Vergleich')+'</h1>'+
+    '<p class="lead">'+(Q?'Was ist bei jedem Arzneimittel anders? Deine Fragen und deine Pflichtsätze.':G?'Eine Zeile ist eine Frage. <span class="x">Farbig ≠</span> gilt nur hier, <span class="a">grau</span> gilt für alle.'+(G.z.some(function(z){return z[1].some(function(c){return c[0].indexOf('<em>')>-1})})?' <em>neu</em> und <em>alt</em>: neue und alte Fachinformation.':'')
         :'Eine Frage – und die Antwort für alle '+(a==='g'?'Geräte':'Arzneimittel')+' auf einen Blick.')+'</p>'+
     '<div class="vgbar"><div class="seg" id="vgSeg" role="group" aria-label="Bereich"><button data-a="g" aria-pressed="'+(a==='g')+'">Geräte</button><button data-a="a" aria-pressed="'+(a==='a')+'">Arzneimittel</button></div><span class="sp"></span>'+
       '<button class="iconbtn lbl" id="vgZu" title="Antworten verdecken und sich selbst abfragen" aria-pressed="'+VG.zu+'">'+ic('eyeoff')+'<span class="ibl">Abdecken</span></button>'+
       (Q?'':'<a class="btn sm" id="vgPdf" href="'+heftHref('vergleich',V.pdf.p[cur])+'" title="Zum Drucken oder für die Stift-App: A4 quer, eine Gruppe je Seite">'+ic('book')+'PDF · S. '+V.pdf.p[cur]+'</a>')+'</div>'+
-    '<nav class="chips" id="vgChips" aria-label="'+(a==='g'?'Geräte':'Arzneimittel')+': Gruppen">'+F.map(function(f){return '<a class="chip" href="#/vergleich/'+f[0]+'"'+(f[0]===cur?' aria-current="page"':'')+'>'+esc(f[1])+'</a>'}).join('')+'</nav></section>';
+    (Q?'<details class="vgmehr"'+(window.innerWidth>711?' open':'')+'><summary>'+ic('arrows')+'Andere Tabellen'+ic('chev','chev')+'</summary>':'')+'<nav class="chips" id="vgChips" aria-label="'+(a==='g'?'Geräte':'Arzneimittel')+': Gruppen">'+F.map(function(f){return '<a class="chip" href="#/vergleich/'+f[0]+'"'+(f[0]===cur?' aria-current="page"':'')+'>'+esc(f[1])+'</a>'}).join('')+'</nav>'+(Q?'</details>':'')+'</section>';
   var hint='<div class="vghint">'+ic('eyeoff')+(G?'Frage lesen, laut antworten, dann antippen. Auf die Frage tippen zeigt die ganze Zeile.':'Laut antworten, dann antippen.')+'</div>',c=a==='g'?'c02':'c01';
   o+=Q?'<div class="'+(VG.zu?'zu ':'')+'c01" id="vgBox" data-g="fragen" style="margin-top:16px">'+hint+vgFragen()+'</div>':G?'<section class="panel vgp '+c+(VG.zu?' zu':'')+'" id="vgBox" data-g="'+G.id+'"><h2>'+esc(G.t)+'</h2>'+hint+vgTable(G)+'</section>'
       :'<div class="'+(VG.zu?'zu ':'')+c+'" id="vgBox" style="margin-top:16px">'+hint+'<div class="vgq">'+V.l.filter(function(x){return x.a===a}).map(vgList).join('')+'</div></div>';
@@ -2210,7 +2213,7 @@ function route(){
   if(/^\/bilder(?:[/?]|$)/.test(h)){location.replace('#/start');return}   // Bildatlas entfernt (Bereinigung 05.12.2026)
   var qs={},qi=h.indexOf('?');if(qi>-1){h.slice(qi+1).split('&').forEach(function(p){var kv=p.split('=');qs[kv[0]]=decodeURIComponent(kv[1]||'')});h=h.slice(0,qi)}
   var p=h.split('/').filter(Boolean),r=p[0]||'start',from=ROUTE;ROUTE=r;
-  renderNav(r,r==='bib'?(p[1]||''):r==='doc'&&byId[p[1]]?byId[p[1]].cat:'');
+  renderNav(r,r==='bib'?(p[1]||''):r==='doc'&&byId[p[1]]?byId[p[1]].cat:r==='vergleich'&&p[1]==='fragen'?p[1]:'');
   document.body.classList.toggle('in-doc',r==='doc');
   if(r!=='doc')$('prog').style.width='0';
   if(r==='bib'){pageBib(p[1]||'',qs);window.scrollTo(0,from==='doc'&&BIBSCROLL.key===bibKey()?BIBSCROLL.y:0)}
